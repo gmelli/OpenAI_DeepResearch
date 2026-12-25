@@ -58,3 +58,7 @@ env/
 ENV/
 env.bak/
 venv.bak/
+
+# Local session notes and session state
+SESSION_*.md
+.session_state.json
