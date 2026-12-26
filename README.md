@@ -1,14 +1,18 @@
 # OpenAI Deep Research Implementation
 
+> **Not maintained.** OpenAI shut down the two deep-research models this code calls, `o3-deep-research` and `o4-mini-deep-research`, on July 23, 2026, so the Deep Research API path no longer works. The other path uses `gpt-4o` and `gpt-4o-mini`, which OpenAI lists for shutdown on January 14, 2027 ([deprecations](https://developers.openai.com/api/docs/deprecations)). The setup commands and usage examples below were tried in December 2026 only up to the point where an API key is asked for.
+>
+> With a real key, OpenAI bills you for the questions its models answer. The default automatic choice sends most questions to the Deep Research path, which now fails while the program still says "Research completed successfully". Until January 14, 2027, choose the other path: `python openai_research_interface.py -m openai-agents -q "your question"`.
+
 > **Status**: 🟡 DORMANT (completed feature - 2025-09-25)
 >
-> This project is feature-complete and not under active development. Maintained for reference and potential future use.
+> This project is feature-complete and not under active development. Kept for reference and potential future use.
 
 A comprehensive research system implementing **two complementary OpenAI approaches** for automated research: custom OpenAI Agents orchestration and native Deep Research API integration.
 
 ## 📖 Introduction
 
-This project demonstrates how to build production-ready research systems using OpenAI's latest capabilities. We've implemented and compared two distinct approaches:
+This project demonstrates how to build research systems using OpenAI's latest capabilities. We've implemented and compared two distinct approaches:
 
 **🤖 OpenAI Agents System**: Build your own research workflow using OpenAI's official agents SDK with custom orchestration, agent handoffs, and real-time streaming. Perfect for scenarios requiring fine-grained control over the research process.
 
@@ -19,13 +23,13 @@ This project demonstrates how to build production-ready research systems using O
 ### Why This Matters
 
 - **Flexibility**: Choose between speed (OpenAI Agents) and comprehensiveness (Deep Research API)
-- **Production Ready**: Includes error handling, fallbacks, and real-world deployment considerations
+- **Deployment Notes**: Includes error handling, fallbacks, and real-world deployment considerations
 - **Extensible**: Clean architecture allows easy addition of new research methods
 - **Educational**: Complete implementation with lessons learned and best practices
 
 ### Key Achievements
 
-✅ **Dual OpenAI Implementation**: Both OpenAI Agents and native Deep Research API working seamlessly  
+✅ **Dual OpenAI Implementation**: OpenAI Agents and the native Deep Research API (see the note at the top)  
 ✅ **Intelligent Routing**: Auto-selects optimal OpenAI method based on query characteristics  
 ✅ **Professional Citations**: Rich metadata with exact text positions and excerpts  
 ✅ **Error Resilience**: Graceful handling of API limitations and organization requirements  
@@ -62,9 +66,12 @@ This project demonstrates how to build production-ready research systems using O
 
 ### Quick Start
 
-1. **Install and Configure**
+1. **Install and Configure** (needs a Python newer than 3.9: Apple's own 3.9 stops with a `TypeError`)
    ```bash
-   pip install openai-agents>=0.0.19 openai>=1.88 pydantic
+   git clone https://github.com/gmelli/OpenAI_DeepResearch.git
+   cd OpenAI_DeepResearch
+   python3 -m venv .venv && source .venv/bin/activate
+   pip install "openai-agents>=0.0.19" "openai>=1.88" pydantic
    export OPENAI_API_KEY="your-api-key-here"
    ```
 
@@ -80,7 +87,9 @@ This project demonstrates how to build production-ready research systems using O
 
 ### Basic Usage
 
-**Option 1: Let the system choose the best OpenAI method** (Recommended)
+The Python examples use `await`. Run them in a notebook, or put them into `async def main():` in a script that starts with `import asyncio` and ends with `asyncio.run(main())`.
+
+**Option 1: Let the system choose the OpenAI method**
 ```python
 from openai_research_interface import ResearchInterface
 
@@ -120,6 +129,8 @@ deep_result = await interface.research(
 
 **Custom Configuration**
 ```python
+from openai_research_interface import ResearchInterface, ResearchMethod
+
 # Configure specific models and parameters
 interface = ResearchInterface(
     method=ResearchMethod.DEEP_RESEARCH_API,
@@ -266,6 +277,8 @@ def _auto_select_method(self, query: str) -> ResearchMethod:
 
 **Usage Patterns**:
 ```python
+from openai_research_interface import ResearchInterface, ResearchMethod
+
 # Auto-selection
 interface = ResearchInterface()
 result = await interface.research("Your query")
@@ -305,7 +318,7 @@ class UnifiedResearchResult(BaseModel):
 
 ### Dependencies
 ```bash
-pip install openai-agents>=0.0.19 openai>=1.88 pydantic python-dotenv
+pip install "openai-agents>=0.0.19" "openai>=1.88" pydantic python-dotenv
 ```
 
 ### Environment Configuration
@@ -313,8 +326,8 @@ pip install openai-agents>=0.0.19 openai>=1.88 pydantic python-dotenv
 # Required
 export OPENAI_API_KEY="your-api-key-here"
 
-# Optional
-export OPENAI_AGENTS_DISABLE_TRACING="1"  # For zero data retention
+# Optional, turns tracing off. It is not zero data retention
+export OPENAI_AGENTS_DISABLE_TRACING="1"
 ```
 
 ### File Structure
@@ -343,16 +356,18 @@ export OPENAI_AGENTS_DISABLE_TRACING="1"  # For zero data retention
 ## 🔧 Installation and Setup
 
 ### 1. Clone and Install
+Needs a Python newer than 3.9: Apple's own 3.9 stops with a `TypeError`.
+
 ```bash
-git clone <repository>
+git clone https://github.com/gmelli/OpenAI_DeepResearch.git
 cd OpenAI_DeepResearch
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
 ### 2. Configure Environment
 ```bash
-cp .env.example .env
-# Edit .env with your OpenAI API key
+# No program here reads .env, so set the key in the shell
 export OPENAI_API_KEY="your-key-here"
 ```
 
@@ -363,7 +378,7 @@ python validation_test.py
 
 ### 4. Run Research
 ```bash
-# OpenAI unified interface (recommended)
+# OpenAI unified interface
 python openai_research_interface.py
 
 # OpenAI Agents system only
@@ -393,6 +408,8 @@ print(f"Citations: {result.metadata.get('citations_count', 0)}")
 ```python
 from openai_research_interface import ResearchInterface, ResearchMethod
 
+interface = ResearchInterface()
+
 # Use OpenAI Agents for technical questions
 result = await interface.research(
     "How to implement error handling in LangChain?",
@@ -409,6 +426,8 @@ result = await interface.research(
 
 ### Custom Configuration
 ```python
+from openai_research_interface import ResearchInterface, ResearchMethod
+
 # Configure with specific OpenAI model
 interface = ResearchInterface(
     method=ResearchMethod.DEEP_RESEARCH_API,
@@ -543,7 +562,7 @@ research_agent = Agent(model="gpt-4o", ...)
 
 #### 4. Security Considerations
 **Data Handling**:
-- Zero data retention mode: `OPENAI_AGENTS_DISABLE_TRACING=1`
+- Tracing off: `OPENAI_AGENTS_DISABLE_TRACING=1`. This is not zero data retention
 - API key management through environment variables
 - Input sanitization for research queries
 
@@ -615,8 +634,13 @@ synthesized = synthesize_results([multi_result, deep_result])
 ### Debugging
 ```python
 # Enable verbose logging
-result = await interface.research(query, verbose=True)
+from openai_research_interface import ResearchInterface
 
+interface = ResearchInterface()
+result = await interface.research("Your query", verbose=True)
+```
+
+```bash
 # Test individual components
 python validation_test.py
 
@@ -626,6 +650,6 @@ python -c "from openai import OpenAI; print(OpenAI().models.list())"
 
 ---
 
-**System Status**: ✅ Production Ready - OpenAI-Focused Implementation
+**System Status**: not maintained, see the note at the top
 **Last Updated**: 2025-06-30
-**Implementation**: Complete with dual OpenAI research capability
+**Implementation**: both approaches were written; the Deep Research one can no longer run

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Quick validation that all components are working
+Quick check that the modules load; no key or model is checked
 """
 
 import os
-from research_interface import ResearchInterface, ResearchMethod
-from multi_agent_research import DeepResearchSystem
-from deep_research_api import OpenAIDeepResearchAPI
+from openai_research_interface import ResearchInterface, ResearchMethod
+from openai_agents_research import DeepResearchSystem
+from openai_deep_research_api import OpenAIDeepResearchAPI
 
 def test_imports_and_initialization():
     """Test that all components can be imported and initialized"""
@@ -36,7 +36,7 @@ def test_imports_and_initialization():
         
         # Test 4: Method Selection Logic
         print("4. Testing auto-selection logic...")
-        from research_interface import ResearchMethod
+        from openai_research_interface import ResearchMethod
         test_interface = ResearchInterface(method=ResearchMethod.AUTO)
         
         # Test query classification
@@ -48,22 +48,14 @@ def test_imports_and_initialization():
         
         print(f"   Simple query → {simple_method.value}")
         print(f"   Complex query → {complex_method.value}")
-        print("   ✅ Auto-selection logic working correctly")
+        print("   ✅ Auto-selection ran")
         
         print()
-        print("🎉 ALL COMPONENTS VALIDATED SUCCESSFULLY!")
-        print()
-        print("📋 SYSTEM STATUS:")
-        print("✅ Multi-Agent Research System - Ready")
-        print("✅ Deep Research API - Ready") 
-        print("✅ Unified Interface - Ready")
-        print("✅ Auto-Selection Logic - Ready")
-        print("✅ Error Handling - Ready")
-        print()
-        print("🚀 SYSTEM IS OPERATIONAL!")
-        print("   Use 'python research_interface.py' for full research")
-        print("   Use 'python multi_agent_research.py' for custom agents")
-        print("   Use 'python deep_research_api.py' for native API")
+        print("All modules load and their objects can be created.")
+        print("No key and no model was checked: nothing was sent to OpenAI.")
+        print("OpenAI shut down the deep-research models this code calls on July 23, 2026.")
+        print("The agents path, billed by OpenAI, until January 14, 2027:")
+        print("   python openai_research_interface.py -m openai-agents -q 'your question'")
         
         return True
         
