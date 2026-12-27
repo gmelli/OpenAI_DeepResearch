@@ -358,7 +358,7 @@ async def main():
                 print(f"   Excerpt: {citation.excerpt}")
                 print()
         
-        print("✅ Research completed successfully!")
+        print("Finished. If a call failed, its error is shown above.")
             
     except Exception as e:
         print(f"❌ Research error: {e}")

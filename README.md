@@ -2,7 +2,7 @@
 
 > **Not maintained.** OpenAI shut down the two deep-research models this code calls, `o3-deep-research` and `o4-mini-deep-research`, on July 23, 2026, so the Deep Research API path no longer works. The other path uses `gpt-4o` and `gpt-4o-mini`, which OpenAI lists for shutdown on January 14, 2027 ([deprecations](https://developers.openai.com/api/docs/deprecations)). The setup commands and usage examples below were tried in December 2026 only up to the point where an API key is asked for.
 >
-> With a real key, OpenAI bills you for the questions its models answer. The default automatic choice sends most questions to the Deep Research path, which now fails while the program still says "Research completed successfully". Until January 14, 2027, choose the other path: `python openai_research_interface.py -m openai-agents -q "your question"`.
+> With a real key, OpenAI bills you for the questions its models answer. The default automatic choice sends most questions to the Deep Research path, which now fails: the program prints the error, then ends with "Finished. If a call failed, its error is shown above." and exit code 0. Until January 14, 2027, choose the other path: `python openai_research_interface.py -m openai-agents -q "your question"`.
 
 > **Status**: 🟡 DORMANT (completed feature - 2025-09-25)
 >

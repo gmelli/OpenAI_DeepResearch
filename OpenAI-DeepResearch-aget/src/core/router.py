@@ -428,7 +428,7 @@ async def main():
         elif result.method_used == "openai_agents":
             print(f"\n🤖 Used OpenAI Agents: {', '.join(result.metadata.get('agents_used', []))}")
         
-        print("\n✅ Research completed successfully!")
+        print("\nFinished. If a call failed, its error is shown above.")
         
     except Exception as e:
         print(f"❌ Research error: {e}")

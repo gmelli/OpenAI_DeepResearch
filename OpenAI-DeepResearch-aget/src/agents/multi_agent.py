@@ -474,7 +474,7 @@ async def main():
         print(f"\n📄 Research Result:")
         print("="*50)
         print(result)
-        print("\n✅ Research completed successfully!")
+        print("\nFinished. If a call failed, its error is shown above.")
         
     except Exception as e:
         print(f"❌ Error during research: {e}")
